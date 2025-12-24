@@ -1,0 +1,32 @@
+{
+  "xsappname": "plant-maint-app",
+  "tenant-mode": "dedicated",
+  "description": "Security configuration for Plant Maintenance CAP application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Manager",
+      "description": "Full access to plant maintenance services"
+    },
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Read-only access to plant maintenance services"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Manager",
+      "description": "Manager role with full permissions",
+      "scope-references": [
+        "$XSAPPNAME.Manager"
+      ]
+    },
+    {
+      "name": "Employee",
+      "description": "Employee role with read-only permissions",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    }
+  ],
+  "attributes": []
+}
